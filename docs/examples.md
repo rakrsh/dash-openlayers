@@ -7,7 +7,7 @@ per-example requirements, and run instructions are available in the
 
 ## Setup
 
-Use Python 3.10 or newer. From a source checkout, install the library and the
+Use Python 3.11.5 or newer. From a source checkout, install the library and the
 requirements for the selected example:
 
 ```bash
