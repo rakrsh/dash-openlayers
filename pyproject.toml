@@ -1,12 +1,12 @@
 [project]
 name = "dash-openlayers"
-version = "0.1.2"
+version = "0.2.0"
 description = "A Dash wrapper around OpenLayers - GIS rendering engine"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Ravi Sharma", email = "ravikr731@gmail.com" }]
-requires-python = ">=3.10"
+requires-python = ">=3.11.5"
 dependencies = [
     "dash>=2.18.2",
 ]
@@ -14,7 +14,6 @@ classifiers = [
     "Framework :: Dash",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -32,7 +31,7 @@ test = [
     "pytest>=8.3.4",
     "pytest-cov>=6.1.0",
     "coverage>=7.6.10",
-    "dash[testing]>=4.5.0rc0; python_full_version >= '3.11.5'",
+    "dash[testing]>=4.5.0rc0",
     "chromedriver-autoinstaller>=0.6.4",
     "selenium>=4.14.0",
 ]

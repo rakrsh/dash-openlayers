@@ -10,7 +10,7 @@ feature data in Dash callbacks.
 pip install dash-openlayers
 ```
 
-Requires Python 3.10 or newer. Dash is installed as a package dependency.
+Requires Python 3.11.5 or newer. Dash is installed as a package dependency.
 
 ## Quick Example
 
