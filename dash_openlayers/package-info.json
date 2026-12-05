@@ -1,6 +1,6 @@
 {
   "name": "dash-openlayers",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "main": "dash_openlayers/dash_openlayers.umd.js",
   "module": "dash_openlayers/dash_openlayers.esm.js",
@@ -54,5 +54,11 @@
     "prettier": "^3.9.10",
     "rollup": "^4.67.2",
     "rollup-plugin-postcss": "^4.0.2"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "test-exclude": {
+      "minimatch": "^11.0.5"
+    }
   }
 }

@@ -2,6 +2,14 @@
 
 Notable changes for each release are recorded here.
 
+## 0.1.2 - 2026-12-05
+
+### Fixed
+
+- Updated transitive development dependencies to resolve Dependabot security alerts.
+- Restricted Dash browser-testing dependencies to Python 3.11.5+; Python 3.10 remains supported
+  for the package, with browser integration tests limited to Python 3.11.5+.
+
 ## 0.1.1 - 2026-10-31
 
 ### Fixed

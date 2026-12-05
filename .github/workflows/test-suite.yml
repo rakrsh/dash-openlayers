@@ -72,12 +72,12 @@ jobs:
           uv run pytest -q tests/unit --cov=dash_openlayers --cov-report=term --cov-fail-under=80
 
       - name: Run integration tests with coverage (Linux uses xvfb)
-        if: startsWith(runner.os, 'Linux')
+        if: startsWith(runner.os, 'Linux') && inputs.python-version != '3.10'
         run: |
           xvfb-run -s "-screen 0 1280x1024x24" uv run pytest -q tests/integration --cov=dash_openlayers --cov-append --cov-report=term
 
       - name: Run integration tests with coverage (Windows)
-        if: startsWith(runner.os, 'Windows')
+        if: startsWith(runner.os, 'Windows') && inputs.python-version != '3.10'
         shell: pwsh
         run: |
           uv run pytest -q tests/integration --cov=dash_openlayers --cov-append --cov-report=term
