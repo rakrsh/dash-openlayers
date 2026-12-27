@@ -65,7 +65,7 @@ jobs:
 
       - name: Install Python deps for tests
         run: |
-          uv sync --groups test || uv sync test || true
+          uv sync --no-default-groups --group test --locked
 
       - name: Run unit tests with coverage
         run: |
