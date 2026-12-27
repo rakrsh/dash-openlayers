@@ -2,6 +2,20 @@
 
 Notable changes for each release are recorded here.
 
+## 0.3.0 - 2026-12-27
+
+### Added
+
+- Restored Python 3.10 support. Unit tests run on Python 3.10; browser integration tests and the docs toolchain remain on Python 3.11.5+ to avoid installing a vulnerable SoupSieve release.
+
+### Changed
+
+- Added a version dropdown to the Sphinx documentation sidebar.
+
+### Fixed
+
+- Made README screenshots load on PyPI by using absolute image URLs.
+
 ## 0.2.0 - 2026-12-05
 
 ### Fixed

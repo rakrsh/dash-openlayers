@@ -8,8 +8,9 @@ map state and selected or edited features flow back through Dash properties.
 
 Start with the quickstart, then choose a runnable example or look up a
 component prop in the reference.
-Use the version list in the sidebar to switch between the development docs and
-published releases.
+Use the version selector in the sidebar to switch between available
+documentation versions. Releases appear there once their tags include the
+Sphinx documentation sources.
 
 .. figure:: _static/images/spatial-filter-selected.png
    :alt: A drawn polygon filters a London observation map and reports six matches.

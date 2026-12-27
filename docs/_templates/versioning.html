@@ -1,12 +1,15 @@
 {% if versions %}
 <div class="sidebar-tree">
-  <p class="caption"><span class="caption-text">{{ _('Versions') }}</span></p>
-  <ul>
+  <p class="caption"><label for="version-selector">{{ _('Versions') }}</label></p>
+  <select
+    id="version-selector"
+    aria-label="{{ _('Select documentation version') }}"
+    style="width: 100%;"
+    onchange="window.location.href = this.value;"
+  >
     {% for item in versions %}
-    <li>
-      <a href="{{ item.url }}">{{ item.name }}{% if item.name == current_version.name %} (current){% endif %}</a>
-    </li>
+    <option value="{{ item.url }}"{% if item.name == current_version.name %} selected{% endif %}>{{ item.name }}</option>
     {% endfor %}
-  </ul>
+  </select>
 </div>
 {% endif %}
