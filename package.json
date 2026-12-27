@@ -59,6 +59,10 @@
     "glob": "^14.0.6",
     "test-exclude": {
       "minimatch": "^11.0.5"
-    }
+    },
+    "cssnano": "^10.2.0",
+    "jsdom": "^27.1.0",
+    "@types/jsdom": "^30.0.0",
+    "parse5": "^8.1.1"
   }
 }
