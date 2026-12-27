@@ -43,7 +43,7 @@ uv sync
 npm test              # Jest + React Testing Library; enforces 80% statements per core component
 
 # After any component/propTypes change
-npm run build          # bundles + Python wrappers/imports + docs/api.md
+npm run build          # bundles + Python wrappers/imports + docs/api.rst
 npm test               # frontend unit tests and per-component coverage thresholds
 npm run lint
 npm run format

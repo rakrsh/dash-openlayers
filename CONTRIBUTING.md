@@ -93,14 +93,18 @@ to be temporary, not permanent configuration.
 ## Development setup
 
 Dependencies are split into groups (`pyproject.toml` `[dependency-groups]`):
-`test`, `build`, and `lint`; `dev` includes all three and is what `uv sync`
-installs by default.
+`test`, `build`, `lint`, and `docs`; `dev` includes the first three and is what
+`uv sync` installs by default. Install Sphinx and Furo with `uv sync --group docs`.
 
 ```bash
 # install JS deps and build bundles, Python wrappers, and API docs
 npm install
 npm run build
 npm test
+
+# build the Sphinx documentation
+uv sync --group docs
+uv run sphinx-build -b html -W --keep-going docs docs/_build/html
 
 # install Python dev tooling (pytest, build, ruff, pre-commit)
 uv sync
@@ -127,7 +131,7 @@ The precheck can also be started manually from the Actions tab.
 When adding or changing a React component, update its export in `src/index.js`
 and its entry in `dash_openlayers/metadata.json`. The metadata is the source
 for Python component classes, `dash_openlayers/_imports_.py`, packaged
-`package-info.json`, and `docs/api.md`; `npm run build` regenerates those along
+`package-info.json`, and `docs/api.rst`; `npm run build` regenerates those along
 with both JS bundles. Do not edit generated wrappers or API docs directly.
 The build fails if a component file lacks metadata or a component/prop
 description is empty.

@@ -4,11 +4,6 @@ permissions:
 
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: Version to deploy, for example 0.0.2
-        required: true
-        type: string
   push:
     branches: [ main ]
   release:
@@ -42,35 +37,26 @@ jobs:
         run: |
           uv sync --group docs
 
-      - name: Configure git remote for pushing
+      - name: Build versioned docs
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          uv run sphinx-multiversion docs docs/_build/multiversion
+          printf '%s\n' \
+            '<!doctype html>' \
+            '<html lang="en">' \
+            '<head>' \
+            '  <meta charset="utf-8">' \
+            '  <meta http-equiv="refresh" content="0; url=./main/index.html">' \
+            '  <link rel="canonical" href="https://rakrsh.github.io/dash-openlayers/main/index.html">' \
+            '  <title>dash-openlayers documentation</title>' \
+            '</head>' \
+            '<body><a href="./main/index.html">Open the latest documentation</a></body>' \
+            '</html>' \
+            > docs/_build/multiversion/index.html
+          touch docs/_build/multiversion/.nojekyll
 
-      - name: Deploy docs (dev on main, versioned on release)
-        env:
-          REPO: ${{ github.repository }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION_INPUT: ${{ inputs.version }}
-        run: |
-          set -e
-          if [ "${{ github.event_name }}" = "push" ]; then
-            echo "Deploying dev docs"
-            uv run mike deploy dev --push --branch=gh-pages
-          fi
-
-          if [ "${{ github.event_name }}" = "release" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            if [ "${{ github.event_name }}" = "release" ]; then
-              TAG_NAME="$GITHUB_REF_NAME"
-              VERSION=${TAG_NAME#v}
-            else
-              VERSION="$VERSION_INPUT"
-            fi
-            MAJMIN=$(echo "$VERSION" | awk -F. '{print $1"."$2}')
-
-            echo "Deploying version: $VERSION and major.minor alias: $MAJMIN"
-            uv run mike deploy "$VERSION" --allow-empty --push --branch=gh-pages
-            uv run mike alias --update-aliases --alias-type copy "$VERSION" "$MAJMIN" latest --push --branch=gh-pages
-            uv run mike set-default latest --push --branch=gh-pages
-          fi
+      - name: Publish to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: docs/_build/multiversion
+          publish_branch: gh-pages

@@ -122,7 +122,7 @@ an `html.Pre`/callback, so the component can be manually verified with
 
 1. Add the component entry to `dash_openlayers/metadata.json` with descriptions
   matching its `propTypes` and JSDoc, then run `npm run build`. The build
-  generates Python wrappers/imports and `docs/api.md` from metadata alongside
+  generates Python wrappers/imports and `docs/api.rst` from metadata alongside
   the JS bundles. Verify the generated wrapper and API page.
 2. `npm run lint` — must pass with zero errors.
 3. `uv run pytest -q` — new import test passes.

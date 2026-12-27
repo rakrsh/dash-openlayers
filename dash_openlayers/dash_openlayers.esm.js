@@ -72435,7 +72435,7 @@ var DrawControl = _ref => {
     });
     element.className = 'ol-control ol-unselectable';
     Object.assign(element.style, Object.fromEntries(position.split('-').map(side => [side, '0.5em'])), _objectSpread2({
-      maxWidth: 'min(320px, calc(100% - 1em))',
+      maxWidth: 'min(420px, calc(100% - 1em))',
       padding: '6px',
       color: '#182522',
       background: 'rgba(255, 255, 255, 0.96)',
@@ -72454,6 +72454,17 @@ var DrawControl = _ref => {
       toolbar.appendChild(heading);
     }
     var buttonListeners = [];
+    var controlButtonStyle = {
+      minHeight: '32px',
+      width: 'auto',
+      whiteSpace: 'nowrap',
+      padding: '4px 8px',
+      color: '#182522',
+      background: '#ffffff',
+      border: '1px solid #778581',
+      borderRadius: '3px',
+      cursor: 'pointer'
+    };
     geometryTypes.forEach(geometryType => {
       var button = document.createElement('button');
       button.type = 'button';
@@ -72462,15 +72473,7 @@ var DrawControl = _ref => {
       button.setAttribute('aria-pressed', 'false');
       button.title = "Draw ".concat(TOOL_LABELS[geometryType]);
       button.textContent = TOOL_LABELS[geometryType];
-      Object.assign(button.style, _objectSpread2({
-        minHeight: '32px',
-        padding: '4px 8px',
-        color: '#182522',
-        background: '#ffffff',
-        border: '1px solid #778581',
-        borderRadius: '3px',
-        cursor: 'pointer'
-      }, buttonStyle));
+      Object.assign(button.style, controlButtonStyle, buttonStyle);
       var listener = () => {
         var currentMode = activeDrawModeRef.current === undefined ? uncontrolledDrawModeRef.current : activeDrawModeRef.current;
         var nextMode = currentMode === geometryType ? null : geometryType;
@@ -72501,15 +72504,7 @@ var DrawControl = _ref => {
     editButton.setAttribute('aria-pressed', 'false');
     editButton.textContent = 'Edit';
     editButton.title = 'Select and edit drawn features';
-    Object.assign(editButton.style, {
-      minHeight: '32px',
-      padding: '4px 8px',
-      color: '#182522',
-      background: '#ffffff',
-      border: '1px solid #778581',
-      borderRadius: '3px',
-      cursor: 'pointer'
-    });
+    Object.assign(editButton.style, controlButtonStyle);
     var editListener = () => {
       var currentMode = editModeRef.current === undefined ? uncontrolledEditModeRef.current : editModeRef.current;
       var nextMode = !currentMode;
@@ -72531,15 +72526,7 @@ var DrawControl = _ref => {
     deleteButton.setAttribute('aria-label', 'Delete selected feature');
     deleteButton.textContent = 'Delete';
     deleteButton.title = 'Delete selected feature';
-    Object.assign(deleteButton.style, {
-      minHeight: '32px',
-      padding: '4px 8px',
-      color: '#182522',
-      background: '#ffffff',
-      border: '1px solid #778581',
-      borderRadius: '3px',
-      cursor: 'pointer'
-    });
+    Object.assign(deleteButton.style, controlButtonStyle);
     var deleteListener = () => setDeleteRequest(request => request + 1);
     deleteButton.addEventListener('click', deleteListener);
     buttonListeners.push([deleteButton, deleteListener]);

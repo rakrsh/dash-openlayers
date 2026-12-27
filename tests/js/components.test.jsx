@@ -2388,6 +2388,8 @@ describe('DrawControl', () => {
     expect(Draw).not.toHaveBeenCalled();
     const controlElement = map.addControl.mock.calls[0][0].element;
     const rectangleButton = controlElement.querySelector('[data-geometry-type="Box"]');
+    expect(rectangleButton.style.width).toBe('auto');
+    expect(rectangleButton.style.whiteSpace).toBe('nowrap');
     fireEvent.click(rectangleButton);
 
     const draw = Draw.mock.instances[0];
