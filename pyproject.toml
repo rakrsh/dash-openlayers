@@ -53,10 +53,13 @@ docs = [
     "sphinx>=7.4,<8",
     "sphinx-copybutton>=0.5.2",
     "sphinx-multiversion>=0.2.4",
+    "roman>=5.0.0",
 ]
 
 [tool.uv]
 default-groups = ["dev"]
+# Sphinx 7.4 caps docutils below its security-fix release; 0.23.1 passes the HTML build.
+override-dependencies = ["docutils==0.23.1"]
 
 [tool.ruff]
 line-length = 100

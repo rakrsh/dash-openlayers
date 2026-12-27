@@ -2,6 +2,9 @@ version = 1
 revision = 3
 requires-python = ">=3.11.5"
 
+[manifest]
+overrides = [{ name = "docutils", specifier = "==0.23.1" }]
+
 [[package]]
 name = "accessible-pygments"
 version = "0.0.5"
@@ -638,6 +641,7 @@ dev = [
 ]
 docs = [
     { name = "furo" },
+    { name = "roman" },
     { name = "sphinx" },
     { name = "sphinx-copybutton" },
     { name = "sphinx-multiversion" },
@@ -677,6 +681,7 @@ dev = [
 ]
 docs = [
     { name = "furo", specifier = ">=2024.8.6" },
+    { name = "roman", specifier = ">=5.0.0" },
     { name = "sphinx", specifier = ">=7.4,<8" },
     { name = "sphinx-copybutton", specifier = ">=0.5.2" },
     { name = "sphinx-multiversion", specifier = ">=0.2.4" },
@@ -723,11 +728,11 @@ wheels = [
 
 [[package]]
 name = "docutils"
-version = "0.21.2"
+version = "0.23.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ae/ed/aefcc8cd0ba62a0560c3c18c33925362d46c6075480bfa4df87b28e169a9/docutils-0.21.2.tar.gz", hash = "sha256:3a6b18732edf182daa3cd12775bbb338cf5691468f91eeeb109deff6ebfa986f", size = 2204444, upload-time = "2024-04-23T18:57:18.24Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz", hash = "sha256:8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622", size = 2304939, upload-time = "2026-12-01T15:56:28.485Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8f/d7/9322c609343d929e75e7e5e6255e614fcc67572cfd083959cdef3b7aad79/docutils-0.21.2-py3-none-any.whl", hash = "sha256:dafca5b9e384f0e419294eb4d2ff9fa826435bf15f15b7bd45723e8ad76811b2", size = 587408, upload-time = "2024-04-23T18:57:14.835Z" },
+    { url = "https://files.pythonhosted.org/packages/be/fd/feddc9e9b09e73ae49bca0e684b3ac24527e8d14b19acdebb5d9ca25599d/docutils-0.23.1-py3-none-any.whl", hash = "sha256:08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4", size = 634982, upload-time = "2026-12-01T15:56:22.876Z" },
 ]
 
 [[package]]
@@ -1631,6 +1636,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz", hash = "sha256:edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36", size = 230680, upload-time = "2026-04-12T08:24:00.75Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl", hash = "sha256:33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb", size = 310654, upload-time = "2026-04-12T08:24:02.83Z" },
+]
+
+[[package]]
+name = "roman"
+version = "5.3.post0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f5/61/5a6f369cdb44eabcf8a8466aed9d82818a97277e49e4855fc0f62c73adfc/roman-5.3.post0.tar.gz", hash = "sha256:dee80f311641602b3562f0693f15a577ea387a24c724605025a9aba0bc1dc6f7", size = 8522, upload-time = "2026-12-10T07:24:11.318Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ed/fb/55f89a4246be20f1eff58166390e297d069f86d5226ee8eef8a98957ea2d/roman-5.3.post0-py3-none-any.whl", hash = "sha256:82c856b92527835bc90e5ed6f2f171484122b6dfc3a54f3c35c5eb71afec8eda", size = 7369, upload-time = "2026-12-10T07:24:10.353Z" },
 ]
 
 [[package]]
