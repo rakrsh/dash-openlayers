@@ -1,5 +1,10 @@
 # dash-openlayers
 
+[![Python](https://img.shields.io/badge/python-3.11.5%2B-blue.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Documentation](https://img.shields.io/badge/docs-MkDocs%20%7C%20Material-brightgreen.svg)](https://rakrsh.github.io/dash-openlayers/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/dash-openlayers)](https://pypi.org/project/dash-openlayers/)
+
 OpenLayers mapping components for Plotly Dash. Build maps declaratively in
 Python, use OpenLayers for rendering and editing, and receive map events and
 feature data in Dash callbacks.
