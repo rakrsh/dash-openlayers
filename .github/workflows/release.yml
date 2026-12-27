@@ -49,7 +49,7 @@ jobs:
           node scripts/check-ai-invariants.js
           uv run pytest -q tests/unit
           uv run ruff check .
-          uv run mkdocs build --strict
+          uv run sphinx-build -b html -W --keep-going docs docs/_build/html
 
       - name: Verify release tag and package versions
         run: |

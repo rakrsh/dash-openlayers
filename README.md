@@ -2,12 +2,21 @@
 
 [![Python](https://img.shields.io/badge/python-3.11.5%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Documentation](https://img.shields.io/badge/docs-MkDocs%20%7C%20Material-brightgreen.svg)](https://rakrsh.github.io/dash-openlayers/)
+[![Documentation](https://img.shields.io/badge/docs-Sphinx%20%7C%20Furo-brightgreen.svg)](https://rakrsh.github.io/dash-openlayers/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/dash-openlayers)](https://pypi.org/project/dash-openlayers/)
 
 OpenLayers mapping components for Plotly Dash. Build maps declaratively in
 Python, use OpenLayers for rendering and editing, and receive map events and
 feature data in Dash callbacks.
+
+## See it in action
+
+| Start with a map and sample points | Draw an area to filter the points |
+| --- | --- |
+| ![A Dash map with London observations](docs/_static/images/spatial-filter-dashboard.png) | ![A polygon selects six observations and displays the filtered count](docs/_static/images/spatial-filter-selected.png) |
+
+These screenshots come from the runnable spatial filter example. Map tiles
+© OpenStreetMap contributors.
 
 ## Install
 
@@ -79,13 +88,14 @@ transaction callback.
 
 ## Documentation
 
+- [Documentation site](https://rakrsh.github.io/dash-openlayers/)
 - [Example gallery](examples/README.md)
 - [Changelog](CHANGELOG.md)
-- [Quickstart](docs/quickstart.md)
-- [Usage guide](docs/usage.md)
-- [API reference](docs/api.md)
-- [Architecture](docs/architecture.md)
-- [Testing](docs/testing.md)
+- [Quickstart](docs/quickstart.rst)
+- [Usage guide](docs/usage.rst)
+- [API reference](docs/api.rst)
+- [Architecture](docs/architecture.rst)
+- [Testing](docs/testing.rst)
 
 ## Contributing
 

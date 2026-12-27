@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 METADATA_PATH = ROOT / "dash_openlayers" / "metadata.json"
-OUTPUT_PATH = ROOT / "docs" / "api.md"
+OUTPUT_PATH = ROOT / "docs" / "api.rst"
 
 
 def type_name(specification):
@@ -31,42 +31,54 @@ def type_name(specification):
     }.get(name, name)
 
 
-def markdown_cell(value):
-    return " ".join(str(value or "").split()).replace("|", "\\|")
+def rst_text(value):
+    return " ".join(str(value or "").split())
 
 
 def render_api(metadata):
     sections = [
-        "# API Reference",
+        "API Reference",
+        "=============",
         "",
         "This reference is generated from the component metadata used to build "
         "the Python wrappers.",
-        "For runnable examples, see the [usage guide](usage.md).",
+        "For runnable examples, see :doc:`usage`.",
     ]
     components = sorted(metadata.items(), key=lambda item: Path(item[0]).name)
     for source, component in components:
         component_name = Path(source).name.removesuffix(".react.js")
-        sections.extend(["", f"## `{component_name}`", ""])
+        sections.extend(["", component_name, "-" * len(component_name), ""])
         if component.get("description"):
-            sections.extend([markdown_cell(component["description"]), ""])
+            sections.extend([rst_text(component["description"]), ""])
         sections.extend(
             [
-                "| Prop | Type | Default | Description |",
-                "| --- | --- | --- | --- |",
+                ".. list-table::",
+                "   :header-rows: 1",
+                "   :widths: 15 24 16 45",
+                "",
+                "   * - Prop",
+                "     - Type",
+                "     - Default",
+                "     - Description",
             ]
         )
         for name, prop in component.get("props", {}).items():
             if name == "setProps":
                 continue
             default = prop.get("defaultValue", {}).get("value", "")
-            default = f"`{markdown_cell(default)}`" if default else "—"
-            sections.append(
-                "| `{}` | `{}` | {} | {} |".format(
-                    name,
-                    markdown_cell(type_name(prop.get("type", {}))),
-                    default,
-                    markdown_cell(prop.get("description", "")),
-                )
+            cells = [
+                f"``{name}``",
+                f"``{rst_text(type_name(prop.get('type', {})))}``",
+                f"``{rst_text(default)}``" if default else "—",
+                rst_text(prop.get("description", "")),
+            ]
+            sections.extend(
+                [
+                    f"   * - {cells[0]}",
+                    f"     - {cells[1]}",
+                    f"     - {cells[2]}",
+                    f"     - {cells[3]}",
+                ]
             )
     return "\n".join(sections) + "\n"
 

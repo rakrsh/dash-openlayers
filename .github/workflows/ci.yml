@@ -53,7 +53,7 @@ jobs:
       - name: Build documentation
         run: |
           uv sync --group docs
-          uv run mkdocs build --strict
+          uv run sphinx-build -b html -W --keep-going docs docs/_build/html
 
   build-matrix:
     strategy:
