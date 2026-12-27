@@ -204,14 +204,17 @@
 
 </div>
 <div class="sidebar-tree">
-  <p class="caption"><span class="caption-text">Versions</span></p>
-  <ul>
+  <p class="caption"><label for="version-selector">Versions</label></p>
+  <select
+    id="version-selector"
+    aria-label="Select documentation version"
+    style="width: 100%;"
+    onchange="window.location.href = this.value;"
+  >
     
-    <li>
-      <a href="examples.html">main (current)</a>
-    </li>
+    <option value="examples.html" selected>main</option>
     
-  </ul>
+  </select>
 </div>
 </div>
       </div>
@@ -259,7 +262,7 @@ per-example requirements, and run instructions are available in the
 <a class="reference external" href="https://github.com/rakrsh/dash-openlayers/tree/main/examples">repository examples directory</a>.</p>
 <section id="setup">
 <h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">¶</a></h2>
-<p>Use Python 3.11.5 or newer. From a source checkout, install the library and the
+<p>Use Python 3.10 or newer. From a source checkout, install the library and the
 requirements for the selected example:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>examples/basic_tile_map/requirements.txt
@@ -409,7 +412,7 @@ GeoJSON in EPSG:4326.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=938c9ccc"></script>
+</div><script src="_static/documentation_options.js?v=e259d695"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

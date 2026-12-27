@@ -204,14 +204,17 @@
 
 </div>
 <div class="sidebar-tree">
-  <p class="caption"><span class="caption-text">Versions</span></p>
-  <ul>
+  <p class="caption"><label for="version-selector">Versions</label></p>
+  <select
+    id="version-selector"
+    aria-label="Select documentation version"
+    style="width: 100%;"
+    onchange="window.location.href = this.value;"
+  >
     
-    <li>
-      <a href="testing.html">main (current)</a>
-    </li>
+    <option value="testing.html" selected>main</option>
     
-  </ul>
+  </select>
 </div>
 </div>
       </div>
@@ -263,6 +266,8 @@ On Linux, run browser tests under Xvfb when no display is available.</p>
 <h2>Build the documentation<a class="headerlink" href="#build-the-documentation" title="Link to this heading">¶</a></h2>
 <p>The documentation uses Sphinx and the Furo theme. Build it with warnings
 treated as errors, then open the generated index:</p>
+<p>The documentation toolchain requires Python 3.11.5 or newer. The library
+itself and its unit tests also support Python 3.10.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--group<span class="w"> </span>docs
 uv<span class="w"> </span>run<span class="w"> </span>sphinx-build<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>-W<span class="w"> </span>--keep-going<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
 
@@ -278,6 +283,8 @@ Start-Process<span class="w"> </span>docs/_build/html/index.html
 </pre></div>
 </div>
 <p>Run the Selenium integration and end-to-end tests:</p>
+<p>The CI matrix runs browser integration tests starting at Python 3.11.5.
+Python 3.10 runs the unit tests without the Dash browser-testing extra.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Linux headless</span>
 xvfb-run<span class="w"> </span>-s<span class="w"> </span><span class="s2">"-screen 0 1280x1024x24"</span><span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>tests/integration
 
@@ -372,7 +379,7 @@ GeoJSON, and the projection demo opens a British National Grid view.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=938c9ccc"></script>
+</div><script src="_static/documentation_options.js?v=e259d695"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

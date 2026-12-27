@@ -204,14 +204,17 @@
 
 </div>
 <div class="sidebar-tree">
-  <p class="caption"><span class="caption-text">Versions</span></p>
-  <ul>
+  <p class="caption"><label for="version-selector">Versions</label></p>
+  <select
+    id="version-selector"
+    aria-label="Select documentation version"
+    style="width: 100%;"
+    onchange="window.location.href = this.value;"
+  >
     
-    <li>
-      <a href="index.html">main (current)</a>
-    </li>
+    <option value="index.html" selected>main</option>
     
-  </ul>
+  </select>
 </div>
 </div>
       </div>
@@ -258,8 +261,9 @@ components for Plotly Dash. Components are composed as <code class="docutils lit
 map state and selected or edited features flow back through Dash properties.</p>
 <p>Start with the quickstart, then choose a runnable example or look up a
 component prop in the reference.
-Use the version list in the sidebar to switch between the development docs and
-published releases.</p>
+Use the version selector in the sidebar to switch between available
+documentation versions. Releases appear there once their tags include the
+Sphinx documentation sources.</p>
 <figure class="align-center" id="id1">
 <img alt="A drawn polygon filters a London observation map and reports six matches." src="_images/spatial-filter-selected.png" />
 <figcaption>
@@ -385,7 +389,7 @@ Map tiles © OpenStreetMap contributors.</span><a class="headerlink" href="#id1"
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=938c9ccc"></script>
+</div><script src="_static/documentation_options.js?v=e259d695"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

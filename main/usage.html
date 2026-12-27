@@ -204,14 +204,17 @@
 
 </div>
 <div class="sidebar-tree">
-  <p class="caption"><span class="caption-text">Versions</span></p>
-  <ul>
+  <p class="caption"><label for="version-selector">Versions</label></p>
+  <select
+    id="version-selector"
+    aria-label="Select documentation version"
+    style="width: 100%;"
+    onchange="window.location.href = this.value;"
+  >
     
-    <li>
-      <a href="usage.html">main (current)</a>
-    </li>
+    <option value="usage.html" selected>main</option>
     
-  </ul>
+  </select>
 </div>
 </div>
       </div>
@@ -970,7 +973,7 @@ in a Dash callback. A self-intersection result has this shape:</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=938c9ccc"></script>
+</div><script src="_static/documentation_options.js?v=e259d695"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

@@ -16,6 +16,9 @@ Build the documentation
 The documentation uses Sphinx and the Furo theme. Build it with warnings
 treated as errors, then open the generated index:
 
+The documentation toolchain requires Python 3.11.5 or newer. The library
+itself and its unit tests also support Python 3.10.
+
 .. code-block:: bash
 
     uv sync --group docs
@@ -36,6 +39,9 @@ Run the fast Python wrapper tests with the required coverage threshold:
 
 
 Run the Selenium integration and end-to-end tests:
+
+The CI matrix runs browser integration tests starting at Python 3.11.5.
+Python 3.10 runs the unit tests without the Dash browser-testing extra.
 
 .. code-block:: bash
 
