@@ -1,12 +1,12 @@
 [project]
 name = "dash-openlayers"
-version = "0.2.0"
+version = "0.3.0"
 description = "A Dash wrapper around OpenLayers - GIS rendering engine"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Ravi Sharma", email = "ravikr731@gmail.com" }]
-requires-python = ">=3.11.5"
+requires-python = ">=3.10"
 dependencies = [
     "dash>=2.18.2",
 ]
@@ -14,6 +14,7 @@ classifiers = [
     "Framework :: Dash",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -31,7 +32,8 @@ test = [
     "pytest>=8.3.4",
     "pytest-cov>=6.1.0",
     "coverage>=7.6.10",
-    "dash[testing]>=4.5.0rc0",
+    "dash[testing]>=4.5.0rc0; python_full_version >= '3.11.5'",
+    "dash>=4.5.0rc0; python_full_version < '3.11.5'",
     "chromedriver-autoinstaller>=0.6.4",
     "selenium>=4.14.0",
 ]
@@ -49,11 +51,11 @@ dev = [
     { include-group = "lint" },
 ]
 docs = [
-    "furo>=2024.8.6",
-    "sphinx>=7.4,<8",
-    "sphinx-copybutton>=0.5.2",
-    "sphinx-multiversion>=0.2.4",
-    "roman>=5.0.0",
+    "furo>=2024.8.6; python_full_version >= '3.11.5'",
+    "sphinx>=7.4,<8; python_full_version >= '3.11.5'",
+    "sphinx-copybutton>=0.5.2; python_full_version >= '3.11.5'",
+    "sphinx-multiversion>=0.2.4; python_full_version >= '3.11.5'",
+    "roman>=5.0.0; python_full_version >= '3.11.5'",
 ]
 
 [tool.uv]
